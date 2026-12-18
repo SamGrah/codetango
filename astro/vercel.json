@@ -16,6 +16,11 @@
       "permanent": false
     },
     {
+      "source": "/blog/:slug(anatomy-of-an-agentic-dev-setup|beyond-mocks-vs-stubs|how-stub-and-mock|profiling-agentic-configurations)/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/blog/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug",
       "destination": "/blog/:slug/",
       "permanent": true
