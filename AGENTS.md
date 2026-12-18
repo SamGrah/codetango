@@ -14,6 +14,7 @@ Detailed project docs live in `.opencode/skills/`. Load the matching skill befor
 - `astro-reference` before touching `astro/`: Astro 7 API facts that differ from older versions you may remember, the JS budget, search, and the agent-facing outputs
 - `testing` before changing `astro/src/` or `astro/scripts/`
 - `authors-voice` and `post-formatting` before writing or reviewing posts
+- `source-research` when Sam shares a source for an article, or drafting needs facts from one
 - `visual-style-guide` before changing CSS, components, or the theme
 - `deployment` before build, CI, or Vercel work
 - `self-improvement-protocol` when you learn something worth saving in this file or in a skill
@@ -28,6 +29,10 @@ Slash commands: `/new-post [topic]` and `/review-post <path>` (in `.opencode/com
 - CI order, in `astro/`: `npm ci` → `npm run check` → `npm run build` → `npm test`. Before finishing, run `npm run check` and `npm test`.
 - Agent-friendly dev server: `npx astro dev --background`. Manage it with `astro dev stop|status|logs`.
 - Visual checks: use the Playwright MCP browser tools on `localhost:4321`, in both light and dark themes.
+
+## Review notes
+
+In dev, Sam selects text on a post (or About) to edit its markdown in place or leave a comment. This is a dev-toolbar app in `astro/integrations/review-mode/`, with its pure logic in `src/lib/review.ts`. Each note is saved to `astro/review/<slug>.md`. Edits are already applied to the post, but his text may be rough, ungrammatical, or an instruction to you, so polish it or act on it. Address each comment as well. Delete each entry once it's handled, and delete the file when it's empty. When you work on a post, check for its review file first.
 
 ## Gotchas
 
@@ -46,6 +51,7 @@ Slash commands: `/new-post [topic]` and `/review-post <path>` (in `.opencode/com
 
 - `opencode.json` blocks `rm`, `git push --force`, `git reset --hard`, and `git clean`. Use `git rm` or `git mv` for tracked files.
 - `.opencode/plugins/test-sync-reminder.ts` adds a testing-contract reminder to the result of any edit under `astro/src/lib`, `astro/src/pages`, or `astro/scripts`.
+- `.opencode/plugins/source-guard.ts` blocks reads of raw article sources (non-digest files in `sources/`, and any location in `sources/manifest.md`) by every agent except the `source-reader` subagent.
 - `astro/AGENTS.md` is Astro's generated starter file and only covers the background dev server and links to the Astro docs.
 
 ## Workflow

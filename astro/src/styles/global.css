@@ -159,18 +159,21 @@ a:hover {
     transform-origin: center bottom;
     animation: paint-y 240ms 30ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .post-head .column-block {
+  .post-head .art-l i {
     transform-origin: center top;
     animation: paint-y 240ms 30ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .post-head .art-l .l2 { animation-delay: 50ms; }
+  .post-head .art-l .l3 { animation-delay: 70ms; }
   .home-band .quarter {
     transform-origin: right bottom;
     animation: paint-s 240ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .post-head .disc {
+  .post-head .art-r i {
     transform-origin: center;
     animation: paint-s 240ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .post-head .art-r .r2 { animation-delay: 90ms; }
   .home-band h1 {
     animation: lift 180ms 120ms ease-out both;
   }
@@ -441,25 +444,90 @@ main {
   padding-top: clamp(1rem, 3vw, 2.5rem);
 }
 
-.post-head .column-block {
-  grid-column: full-start / text-start;
+/* ---------- head art ----------
+   Each head has a box in each margin holding up to three shapes (HeadArt.astro);
+   a composition places and colours them. Posts get one of five, picked at random
+   per load (data-head-art on <html>, set in Base.astro); no JS = composition 1.
+   About has its own. Sizes use cqi (the box's width) so shapes keep proportion. */
+
+.post-head .art {
+  position: relative;
   grid-row: 1 / 5;
   align-self: stretch;
   justify-self: end;
+  container-type: inline-size;
+}
+
+.post-head .art-l {
+  grid-column: full-start / text-start;
   width: max(0.5rem, 100% - var(--pad) - var(--hang));
   margin-inline-end: var(--hang);
   min-height: 8rem;
 }
 
-.post-head .disc {
+.post-head .art-r {
   grid-column: text-end / full-end;
-  grid-row: 1;
-  align-self: start;
-  justify-self: end;
   width: min(9rem, 100% - var(--pad) - var(--hang));
   margin-inline-end: var(--pad);
-  aspect-ratio: 1;
-  border-radius: 50%;
+}
+
+/* Zero-specificity base, so every composition below can switch its slots on. */
+:where(.post-head .art) i {
+  position: absolute;
+  display: none;
+  right: 0;
+}
+
+/* 1 · Column: an ink block fills the margin, an ochre disc opposite. */
+:is(:root:not([data-head-art]), [data-head-art="1"]) .post-head--post {
+  .l1 { display: block; inset: 0; background-color: var(--field-two); }
+  .r1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--ochre); }
+}
+
+/* 2 · Stack: three bars step up and in, like a bar chart; an ink rule. */
+[data-head-art="2"] .post-head--post {
+  .l1 { display: block; bottom: 0; width: 100cqi; height: 38%; background-color: var(--field-teal); }
+  .l2 { display: block; bottom: calc(38% + 0.5rem); width: 66cqi; height: 20%; background-color: var(--field-two); }
+  .l3 { display: block; bottom: calc(58% + 1rem); width: 33cqi; height: 12%; background-color: var(--ochre); }
+  .rule-slab { background-color: var(--field-two); }
+}
+
+/* 3 · Eclipse: a thin ink post with a teal block at its foot; an ochre disc passes over a teal one. */
+[data-head-art="3"] .post-head--post {
+  .l1 { display: block; top: 0; bottom: 0; width: 0.75rem; background-color: var(--field-two); }
+  .l2 { display: block; bottom: 0; right: 1.25rem; width: min(3rem, 100cqi - 1.25rem); aspect-ratio: 1; background-color: var(--field-teal); }
+  .r1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--field-teal); }
+  .r2 { display: block; top: 48cqi; right: 32cqi; width: 68cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--ochre); }
+}
+
+/* 4 · Arc: an ochre quarter-disc over an ink pier; a small teal square opposite. */
+[data-head-art="4"] .post-head--post {
+  .l1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-bottom-left-radius: 100%; background-color: var(--ochre); }
+  .l2 { display: block; top: calc(100cqi + 0.5rem); bottom: 0; width: 38cqi; background-color: var(--field-two); }
+  .r1 { display: block; top: 0; width: 45cqi; aspect-ratio: 1; background-color: var(--field-teal); }
+}
+
+/* 5 · Split: ink over teal with a seam; an ochre half-disc opposite; an ink rule. */
+[data-head-art="5"] .post-head--post {
+  .l1 { display: block; top: 0; width: 100cqi; height: calc(60% - 0.25rem); background-color: var(--field-two); }
+  .l2 { display: block; bottom: 0; width: 100cqi; height: calc(40% - 0.25rem); background-color: var(--field-teal); }
+  .r1 { display: block; top: 0; width: 50cqi; aspect-ratio: 1 / 2; border-radius: 100cqi 0 0 100cqi; background-color: var(--ochre); }
+  .rule-slab { background-color: var(--field-two); }
+}
+
+/* About · Portrait: an ochre head over ink shoulders; a teal post opposite. */
+.post-head--about {
+  .art-l { min-height: 14rem; }
+  .l1 { display: block; top: 0; right: 22cqi; width: 56cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--ochre); }
+  .l2 {
+    display: block;
+    top: calc(56cqi + 0.5rem);
+    bottom: 0;
+    width: 100cqi;
+    border-radius: 50cqi 50cqi 0 0;
+    background-color: var(--field-two);
+  }
+  .r1 { display: block; top: 0; width: 2.5rem; height: 100%; background-color: var(--field-teal); }
 }
 
 /* Title, lede, meta and tags auto-flow down the text column, so an absent
@@ -540,7 +608,6 @@ main {
 }
 
 .prose h2 {
-  position: relative;
   margin: 2.4em 0 0.6em;
   font-size: clamp(1.6rem, 2.6vw, 2.05rem);
   font-weight: 650;
@@ -611,14 +678,8 @@ main {
   color: var(--muted);
 }
 
-/* Static diagram + chart SVGs keep their own teal palette and dark text; give them a
-   soft light panel in dark mode so strokes and labels stay legible. */
-[data-theme="dark"] .prose img[src^="/diagrams/"],
-[data-theme="dark"] .prose img[src^="/charts/"] {
-  background: #eef4f2;
-  border-radius: 10px;
-  padding: 0.9rem;
-}
+/* Static diagram + chart SVGs keep their own teal palette and dark text. They sit on a
+   light art-paper panel in both themes (see "print textures" at the end of the file). */
 
 .prose hr {
   border: 0;
@@ -832,19 +893,9 @@ pagefind-modal .pf-input:focus-visible {
   }
 }
 
-/* ---------- wide: square markers hang in the left margin, on the ink block's edge ---------- */
+/* ---------- wide ---------- */
 
 @media (min-width: 64rem) {
-  .prose h2::before {
-    content: "";
-    position: absolute;
-    left: calc(-1 * var(--hang) - 0.85rem);
-    top: 0.18em;
-    width: 0.85rem;
-    height: 0.85rem;
-    background: var(--ochre);
-  }
-
   /* The field bleeds into the margins; its text stays on the reading column's edges. */
   .prose blockquote {
     margin-inline: calc(-1 * var(--quote-bleed));
@@ -868,7 +919,7 @@ pagefind-modal .pf-input:focus-visible {
     column-gap: 1.25rem;
   }
   .entry-tags { grid-column: 3 / -1; grid-row: 4; margin-top: -0.5rem; }
-  .post-head .disc { display: none; }
+  .post-head .art-r { display: none; }
   .post-meta { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: 0.2rem; }
 }
 
@@ -905,13 +956,14 @@ pagefind-modal .pf-input:focus-visible {
     padding-inline: var(--pad);
     row-gap: 1rem;
   }
-  .post-head .column-block {
+  .post-head .art-l {
     grid-column: 1 / span 1;
     width: auto;
     justify-self: stretch;
     margin-inline-end: 0;
     min-height: 0;
   }
+  .post-head--about .art-l { min-height: 9rem; }
   .post-title,
   .post-lede,
   .post-meta,
@@ -921,4 +973,63 @@ pagefind-modal .pf-input:focus-visible {
   .prose { font-size: 1.125rem; line-height: 1.65; }
 
   .foot-strip { grid-column: 1 / span 3; }
+}
+
+/* ---------- print textures ----------
+   Graphics read as printed pieces: painted fields carry a canvas weave, and
+   diagrams/charts sit on embossed art paper (the #tx-print filter in Base.astro).
+   Text, code, and the reading column stay flat. Last in the file so these layers
+   sit on top of the fields' `background` shorthands. */
+
+:root {
+  /* Linen threads: noise stretched along each axis, plus a fine over-under grid.
+     The tiles average mid-grey, which soft-light leaves neutral,
+     so the weave shades the field without shifting its colour in either theme. */
+  --tx-threads: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.6' numOctaves='2' seed='3' stitchTiles='stitch' result='h'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6 0.012' numOctaves='2' seed='8' stitchTiles='stitch' result='v'/%3E%3CfeComposite in='h' in2='v' operator='arithmetic' k2='0.5' k3='0.5'/%3E%3CfeColorMatrix values='0.5 0.5 0 0 0 0.5 0.5 0 0 0 0.5 0.5 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1' intercept='0'/%3E%3CfeFuncG type='linear' slope='1' intercept='0'/%3E%3CfeFuncB type='linear' slope='1' intercept='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --tx-threads-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.6' numOctaves='2' seed='3' stitchTiles='stitch' result='h'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6 0.012' numOctaves='2' seed='8' stitchTiles='stitch' result='v'/%3E%3CfeComposite in='h' in2='v' operator='arithmetic' k2='0.5' k3='0.5'/%3E%3CfeColorMatrix values='0.5 0.5 0 0 0 0.5 0.5 0 0 0 0.5 0.5 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.5' intercept='0.25'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='0.25'/%3E%3CfeFuncB type='linear' slope='0.5' intercept='0.25'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --tx-grid:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px);
+  --print-paper: #f6f8f7;
+}
+
+[data-theme="dark"] {
+  --print-paper: #eef4f2;
+}
+
+.field,
+.foot-strip i,
+.post-head .art i {
+  background-image: var(--tx-threads), var(--tx-grid);
+  background-blend-mode: soft-light;
+}
+
+/* Quotes carry body text, so their canvas is a half-strength weave with no grid.
+   The ochre edge is a painted strip under the weave (not a border) so it's printed
+   too; the transparent border keeps its 6px in the layout. */
+.prose blockquote {
+  border-left-color: transparent;
+  background-image: var(--tx-threads-soft), linear-gradient(var(--ochre), var(--ochre));
+  background-size: auto, 6px 100%;
+  background-repeat: repeat, no-repeat;
+  background-origin: border-box;
+  background-blend-mode: soft-light, normal;
+}
+
+.prose img[src^="/diagrams/"],
+.prose img[src^="/charts/"] {
+  background: var(--print-paper);
+  border-radius: 3px;
+  padding: 0.9rem;
+  filter: url(#tx-print);
+}
+
+@media (forced-colors: active) {
+  .field,
+  .foot-strip i,
+  .post-head .art i,
+  .prose blockquote { background-image: none; }
+  .prose blockquote { border-left-color: CanvasText; }
+  .prose img[src^="/diagrams/"],
+  .prose img[src^="/charts/"] { filter: none; }
 }

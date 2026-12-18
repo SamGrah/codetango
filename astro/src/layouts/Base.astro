@@ -64,6 +64,23 @@ const aboutActive = pathname.startsWith('/about');
         document.addEventListener('astro:after-swap', apply);
       })();
     </script>
+    <!-- Post heads have five compositions (global.css → head art). Pick one at random
+         before first paint, and again for each ClientRouter navigation by setting it
+         on the incoming document, whose <html> attributes the swap copies over. Never
+         repeats the previous pick. Without JS, posts fall back to composition 1. -->
+    <script is:inline>
+      (() => {
+        const pick = (doc) => {
+          const prev = Number(document.documentElement.dataset.headArt) || 0;
+          let n;
+          do n = 1 + Math.floor(Math.random() * 5);
+          while (n === prev);
+          doc.documentElement.dataset.headArt = String(n);
+        };
+        pick(document);
+        document.addEventListener('astro:before-swap', (e) => pick(e.newDocument));
+      })();
+    </script>
     <ClientRouter />
     <!-- Pagefind Component UI (search modal) — small idle assets on every page so the
          header search works site-wide; the index itself lazy-loads on first keystroke.
@@ -122,6 +139,24 @@ const aboutActive = pathname.startsWith('/about');
         </span>
       </div>
     </footer>
+
+    <!-- Art-paper print filter for diagrams and charts (global.css → print textures):
+         embossed cold-press grain multiplied into the image, clipped to its shape. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <filter id="tx-print" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="4" seed="7" result="grain"></feTurbulence>
+        <feDiffuseLighting in="grain" surfaceScale="1.1" lighting-color="#fff" result="relief">
+          <feDistantLight azimuth="225" elevation="55"></feDistantLight>
+        </feDiffuseLighting>
+        <feComponentTransfer in="relief" result="paper">
+          <feFuncR type="linear" slope="0.3" intercept="0.77"></feFuncR>
+          <feFuncG type="linear" slope="0.3" intercept="0.77"></feFuncG>
+          <feFuncB type="linear" slope="0.3" intercept="0.77"></feFuncB>
+        </feComponentTransfer>
+        <feBlend in="SourceGraphic" in2="paper" mode="multiply" result="printed"></feBlend>
+        <feComposite in="printed" in2="SourceAlpha" operator="in"></feComposite>
+      </filter>
+    </svg>
 
     <!-- Single site-wide search field (Material-style): header icon or ⌘K opens the
          Pagefind modal with live-as-you-type results. reset-on-close clears state. -->

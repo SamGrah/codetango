@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import HeadArt from '../../components/HeadArt.astro';
 import { getCollection, render } from 'astro:content';
 import { formatDate, readingTime } from '../../lib/utils';
 
@@ -26,10 +27,10 @@ const { Content } = await render(post);
   {/* data-pagefind-body scopes the search index to post content — pages without
       it (listing, search itself) are excluded, and header/footer chrome is never
       indexed. See https://pagefind.app/docs/indexing/ */}
-  <article data-pagefind-body>
-    <header class="post-head grid">
-      <div class="column-block field field--two" aria-hidden="true"></div>
-      <div class="disc field field--ochre" aria-hidden="true"></div>
+  {/* data-review-source wires up dev review mode (integrations/review-mode); omitted from builds. */}
+  <article data-pagefind-body data-review-source={import.meta.env.DEV ? post.filePath : undefined}>
+    <header class="post-head post-head--post grid">
+      <HeadArt />
       <h1 class="post-title">{post.data.title}</h1>
       {post.data.synopsis && <p class="post-lede">{post.data.synopsis}</p>}
       <p class="post-meta">

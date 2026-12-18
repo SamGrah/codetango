@@ -4,6 +4,9 @@ node_modules/
 # Build output (Astro builds inside astro/, which has its own .gitignore too)
 dist/
 
+# Article source research (local only; see the source-research skill)
+sources/
+
 # macOS
 .DS_Store
 
