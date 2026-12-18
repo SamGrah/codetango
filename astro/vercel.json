@@ -2,13 +2,18 @@
   "redirects": [
     {
       "source": "/blog/2026/03/14/anatomy-of-my-agentic-development-setup",
-      "destination": "/blog/anatomy-of-an-agentic-dev-setup/",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/blog/2026/03/14/anatomy-of-my-agentic-development-setup/",
-      "destination": "/blog/anatomy-of-an-agentic-dev-setup/",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:slug(anatomy-of-an-agentic-dev-setup|beyond-mocks-vs-stubs|how-stub-and-mock|profiling-agentic-configurations)/:path*",
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/blog/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug",

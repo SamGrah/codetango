@@ -1,14 +1,14 @@
 ---
 import Base from './Base.astro';
+import HeadArt from '../components/HeadArt.astro';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, file } = Astro.props;
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description}>
-  <article data-pagefind-body>
-    <header class="post-head grid">
-      <div class="column-block field field--two" aria-hidden="true"></div>
-      <div class="disc field field--ochre" aria-hidden="true"></div>
+  <article data-pagefind-body data-review-source={import.meta.env.DEV ? file : undefined}>
+    <header class="post-head post-head--about grid">
+      <HeadArt />
       <h1 class="post-title">{frontmatter.title}</h1>
       <div class="rule-slab field" aria-hidden="true"></div>
     </header>

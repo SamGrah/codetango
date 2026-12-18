@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ensureBuilt, DIST } from '../helpers/ensure-build';
+import { ensureBuilt, publishedPosts, DIST } from '../helpers/ensure-build';
 
 const CHARTS = fileURLToPath(new URL('../../public/charts', import.meta.url));
 
@@ -23,5 +23,21 @@ describe('build integrity', () => {
 
   it('renders the homepage', () => {
     expect(existsSync(`${DIST}/index.html`)).toBe(true);
+  });
+
+  it('gives post heads random head art and About its own composition', () => {
+    for (const { id } of publishedPosts()) {
+      const html = readFileSync(`${DIST}/blog/${id}/index.html`, 'utf8');
+      expect(html, id).toContain('post-head--post');
+      expect(html, id).toMatch(/class="art art-l"[\s\S]*class="art art-r"/);
+      expect(html, id).toMatch(/dataset\.headArt[\s\S]*astro:before-swap/);
+    }
+    expect(readFileSync(`${DIST}/about/index.html`, 'utf8')).toContain('post-head--about');
+  });
+
+  it('keeps dev review mode out of the build', () => {
+    const html = publishedPosts().map((p) => readFileSync(`${DIST}/blog/${p.id}/index.html`, 'utf8'));
+    html.push(readFileSync(`${DIST}/about/index.html`, 'utf8'));
+    for (const page of html) expect(page).not.toContain('data-review-source');
   });
 });

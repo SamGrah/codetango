@@ -96,7 +96,7 @@ Mermaid is not a site dependency — diagrams are rendered to SVG once and commi
 npx -p @mermaid-js/mermaid-cli mmdc -i diagram.mmd -o astro/public/diagrams/name.svg -b transparent
 ```
 
-Use the teal ramp in `style` directives (see the anatomy post for reference) — auto-layout diagrams without styling render in Mermaid's default lavender, off-brand.
+Use the teal ramp in `style` directives (see the human-centered post's diagrams for reference) — auto-layout diagrams without styling render in Mermaid's default lavender, off-brand.
 
 ### Vega-Lite → SVG (automated build pipeline)
 
@@ -162,4 +162,4 @@ Setup reference: https://docs.astro.build/en/guides/build-with-ai/
 
 ## Legacy URL Redirects
 
-Old MkDocs URLs are mapped in `astro/vercel.json`: date-based post paths (`/blog/YYYY/MM/DD/slug/`) → `/blog/slug/` (the anatomy post's title-derived slug has an explicit entry), `/blog/` → `/`, category/archive pages → `/`, `feed_rss_created.xml`/`feed_rss_updated.xml` → `/rss.xml`, `sitemap.xml` → `/sitemap-index.xml`. If a post file is ever renamed, add a redirect.
+Old MkDocs URLs are mapped in `astro/vercel.json`: date-based post paths (`/blog/YYYY/MM/DD/slug/`) → `/blog/slug/` (the removed anatomy post's title-derived slug and the four removed posts' slugs redirect to `/`), `/blog/` → `/`, category/archive pages → `/`, `feed_rss_created.xml`/`feed_rss_updated.xml` → `/rss.xml`, `sitemap.xml` → `/sitemap-index.xml`. If a post file is ever renamed, add a redirect.

@@ -19,12 +19,15 @@ fields sit on a modular grid around a calm, centred reading column.
 
 1. **The reading column is sacred.** Post text sits in one centred ~44rem column with no
    texture, fields, or decoration behind it. Composition happens around it, never in it.
-2. **Colour fields carry the character.** Boldness comes from a few flat geometric fields
+2. **Colour fields carry the character.** Boldness comes from a few solid geometric fields
    (teal slab, ink bar, ochre disc), not from big chrome type, gradients, cards, or shadows.
    Fields are decorative (`aria-hidden`) and never sit behind body text.
-3. **Simply rendered HTML.** The site compiles to static HTML and must stay fast on slow
+3. **Graphics are printed, type is not.** Painted fields carry a canvas weave and
+   diagrams/charts sit on embossed art paper (see Print Textures). Text, code, chrome,
+   and the reading column stay flat. Add texture only to graphics, never to type.
+4. **Simply rendered HTML.** The site compiles to static HTML and must stay fast on slow
    connections and trivially crawlable by agents. Every byte of JS/CSS must earn its place.
-4. **Low-key enhancement.** Motion is short (≤300 ms), never shifts layout, and always
+5. **Low-key enhancement.** Motion is short (≤300 ms), never shifts layout, and always
    respects `prefers-reduced-motion`.
 
 ## Brand
@@ -53,8 +56,8 @@ click). Use the tokens for anything theme-aware; never hardcode theme colors.
 | `--link` | `#00756a` | `#5ed4c5` | link text, AA on the page |
 | `--link-strong` | `#00695c` | `#8fe4d9` | link hover, search highlight |
 | `--field-teal` | `#0e7c70` | `#1f8a7c` | teal slab, rule slab, code-block edge, footer bar |
-| `--field-two` | `#1a3238` | `#9db5b0` | ink bar / column block, footer circle |
-| `--ochre` | `#c9962b` | `#d6a440` | accent: disc, H2 squares, active nav, quote edge, selection, footer circle |
+| `--field-two` | `#1a3238` | `#9db5b0` | ink bar / head-art ink shapes, footer circle |
+| `--ochre` | `#c9962b` | `#d6a440` | accent: head-art discs, active nav, quote edge, selection, footer circle |
 | `--on-field` | `#ffffff` | `#f4fbf9` | text on a painted field (home "Posts", quotes) |
 | `--quote-field` | `#0e7c70` | `#136a60` | blockquote background (AA with `--on-field`) |
 | `--code-bg` | `#f1f5f4` | `#102a30` | inline code and code-block panel |
@@ -76,8 +79,28 @@ site accent, not a data colour. Unstyled Mermaid renders off-brand lavender. Est
 | `#4DB6AC` (teal-300) | `#004D40` | `#009688` | light step |
 | `#B2DFDB` (teal-100) | `#004D40` | `#80CBC4` | lightest step / initial states |
 
-Sequential meaning: light → dark encodes progression (see the task-lifecycle diagram in
-`anatomy-of-an-agentic-dev-setup.md`).
+Sequential meaning: light → dark encodes progression (see the five-levels diagram in
+`human-centered-software-engineering.md`).
+
+## Print Textures
+
+Graphics look printed; everything else stays flat. All of it is CSS plus one inline SVG
+filter, with no JS and no image downloads. It lives at the end of `global.css` ("print
+textures") and in `Base.astro`.
+
+| Surface | Texture | How |
+|---|---|---|
+| Painted fields (`.field`, head-art shapes, footer strip) | canvas weave | `--tx-threads` (axis-stretched `feTurbulence` tile) + `--tx-grid` (1px over-under lines), `background-blend-mode: soft-light` |
+| Blockquote | half-strength weave, no grid, ochre edge included | `--tx-threads-soft` (it carries body text) over a 6px ochre gradient strip; the border is transparent and only holds the 6px |
+| Diagrams + charts | embossed cold-press paper | `filter: url(#tx-print)`: lit turbulence multiplied into the image, clipped to its alpha |
+
+- Thread tiles average **exactly mid-grey** (`color-interpolation-filters='sRGB'`), so
+  soft-light leaves the field colour unchanged in both themes. If you retune a tile,
+  keep its mean at 0.5 or the fields shift lighter or darker. The standard deviation sets
+  the strength: about 0.06 for fields and 0.03 for quotes.
+- `#tx-print` is inline in `Base.astro` because external SVG filter references don't work
+  in Chrome.
+- `forced-colors: active` drops all textures.
 
 ## Typography
 
@@ -99,9 +122,22 @@ Sequential meaning: light → dark encodes progression (see the task-lifecycle d
 - **Home:** a band of three fields (a teal slab holding the visible "Posts" H1, an ink bar, an
   ochre quarter-disc), then entries with the date on columns 1–2, a big flush-left title
   and synopsis on 3–9, and category, read time, and tags on 11–12.
-- **Post / About:** the head shares the reading column's left edge. An ink column block
-  fills the left margin, an ochre disc sits in the right margin (hidden below 62rem), and a
-  teal rule slab closes the head. The body is the centred 44rem `.prose` column.
+- **Post / About heads ("head art"):** the head shares the reading column's left edge, with a
+  shape box in each margin (`HeadArt.astro`: `.art-l` has `l1`–`l3`, `.art-r` has `r1`–`r2`) and
+  a rule slab that closes the head. A composition places and colours the slots, sized in `cqi`
+  (the box's width). The right box is hidden below 62rem.
+  - **Posts: five compositions, picked at random on every load.** An inline head script sets
+    `data-head-art="1"`–`"5"` on `<html>` before first paint, and sets it on the incoming document
+    on `astro:before-swap` for ClientRouter navigations. It never repeats the previous pick.
+    Without JS, posts fall back to 1.
+    1 Column (ink block, ochre disc) · 2 Stack (teal/ink/ochre bars stepping up, ink rule) ·
+    3 Eclipse (thin ink post with a teal block at its foot, ochre disc over teal disc) ·
+    4 Arc (ochre quarter-disc over an ink pier, small teal square) ·
+    5 Split (ink over teal, ochre half-disc, ink rule).
+  - **About: Portrait**, fixed: an ochre disc "head" over ink "shoulders" with a teal post
+    opposite. It uses `.post-head--about` and ignores `data-head-art`.
+  - A new composition uses only the three field colours and the existing slots, keeps clear
+    of the text column, and needs a matching `data-head-art` range in the Base.astro script.
 - **Footer:** an accent strip (teal rectangle, ink circle, ochre circle), then the copyright
   line and the icon links.
 
@@ -115,7 +151,7 @@ no motion causes layout shift.
 |---|---|
 | Theme switch cross-fade | 220 ms ease |
 | Page transition (root cross-fade via `<ClientRouter/>`) | 160 ms |
-| Fields paint in (slabs wipe, bars rise, discs grow; transform only) | 240 ms, 0–60 ms stagger, `cubic-bezier(0.22, 1, 0.36, 1)`; replays on every navigation by design |
+| Fields paint in (slabs wipe, left head-art shapes drop in, right ones grow; transform only) | 240 ms, 0–60 ms stagger, `cubic-bezier(0.22, 1, 0.36, 1)`; replays on every navigation by design |
 | Search modal + results entrance | ~165–230 ms, `cubic-bezier(0.22, 1, 0.36, 1)` |
 
 **Page transitions** are driven by Astro's `<ClientRouter/>` (in `Base.astro`), which calls
@@ -128,11 +164,11 @@ reduced-motion disables it.
 
 - **Listing entry** = date / title / synopsis / category + read time / tags, on the grid.
 - **Post head** = title / italic synopsis lede / meta (author, date, read time, category) /
-  tags, with the column block, disc, and rule slab. Keep meta plain: no boxed metadata,
+  tags, with the head art and rule slab. Keep meta plain: no boxed metadata,
   and no reading-time bars or other meta widgets.
 - **Blockquote** = a solid `--quote-field` with `--on-field` text and an ochre left edge. On wide
   screens it extends `--quote-bleed` into the margins while its text stays on the column edges.
-- **H2** = an ochre square hangs in the left margin on wide screens (≥64rem).
+- **H2** = plain type, with no margin marker. The hanging ochre square was removed as awkward.
 - **Code blocks** = Shiki dual-theme (`github-light`/`github-dark`), switched by
   `[data-theme]`. The panel is overridden to `--code-bg` in both themes, with a teal left edge
   (spans forced transparent), so code belongs to the palette. Shiki's syntax *colours* are kept.
@@ -142,9 +178,9 @@ reduced-motion disables it.
 
 ## Visuals (all static SVG, build-time, no client JS)
 
-Two paths, both embedded as markdown images and both getting a dark-mode light panel
-(`#EEF4F2`, 10px radius; CSS targets `img[src^="/diagrams/"]` and `img[src^="/charts/"]`) —
-so author them dark-on-transparent:
+Two paths, both embedded as markdown images. Both sit on an art-paper panel in either theme
+(`--print-paper`, 3px radius, with the `#tx-print` filter; CSS targets `img[src^="/diagrams/"]`
+and `img[src^="/charts/"]`), so author them dark-on-transparent:
 
 - **Diagrams** — Mermaid → committed SVG in `astro/public/diagrams/`. Style with the teal
   ramp above. Best for flowcharts/relationships; weak at precise placement.
@@ -177,8 +213,8 @@ so author them dark-on-transparent:
 2. Check **light and dark** — cycle the toggle; confirm the 220 ms cross-fade stays smooth.
 3. Navigate About → Posts → a post → back: wordmark intact, link active-state correct, theme
    choice persists across the swap, page transition fires on consecutive navigations.
-4. Open the anatomy post — it exercises the diagram styling; confirm the dark-mode light
-   panel behind each SVG.
+4. Open the human-centered post. It exercises the diagram styling, so confirm the art-paper
+   panel and texture behind each SVG in both themes.
 5. Confirm no scrollbar-induced layout shift and sane behavior under
    `prefers-reduced-motion: reduce`.
 6. `find dist -name '*.js' -not -path '*/pagefind/*' | wc -l` prints **1** (or `npm test`,

@@ -15,7 +15,8 @@ Create a new blog post for CodeTango (Astro). Before writing, gather from the us
 
 0. **Read the `authors-voice` skill** before writing any content. All prose
    must follow the author's voice: personal experience framing, no prescriptive or universal
-   claims.
+   claims. If Sam shares sources, or `sources/manifest.md` exists, follow the
+   `source-research` skill and plan from the digests.
 
 1. **Generate the filename** using kebab-case from the topic (e.g.,
    `agentic-design-patterns.md`). The filename becomes the URL slug. Confirm with the user

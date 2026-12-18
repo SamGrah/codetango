@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" width="100%" role="img" aria-labelledby="t d" style="max-width:760px;background-color:transparent">
+<title id="t">The engineer's role across five levels of AI coding, laid out after Billings' control/management continuum</title>
+<desc id="d">Level 4, Dark software factory: the engineer manages the goals and the system, not the code; gives plain-english specs; never writes or reads the code. Level 3, Agentic coder: the engineer hands most or all of the code to the agent; may review agent edits or prs; is the bottleneck for verification. Level 2, Pair programmer: the engineer shares the writing with the ai; trades off control; reviews code as it's generated. Level 1, Boilerplate code-gen: the engineer writes the important code; prompts for boilerplate and specific functions; reviews and integrates the output immediately. Level 0, Spicy autocomplete: the engineer writes all the code; uses ai for snippets and answers; approves every character. The level of automation rises from Level 0 to Level 4 while the level of engineer involvement falls.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00695C"/></marker></defs>
+<g font-family="'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif">
+<text x="158.0" y="34" font-size="13" font-weight="700" letter-spacing="1.2" text-anchor="middle" fill="#00695C">LEVEL</text>
+<text x="300" y="34" font-size="13" font-weight="700" letter-spacing="1.2" text-anchor="start" fill="#00695C">ENGINEER FUNCTIONS</text>
+<rect x="52" y="64" width="212" height="60" rx="30.0" fill="#004D40"/>
+<text x="158.0" y="91.0" font-size="15" font-weight="700" text-anchor="middle" fill="#E0F2F1">Level 4</text>
+<text x="158.0" y="110.0" font-size="14" text-anchor="middle" fill="#E0F2F1">Dark software factory</text>
+<text x="300" y="80.0" font-size="14.5" fill="#172a2f">Manages the goals and the system, not the code</text>
+<text x="300" y="99.0" font-size="14.5" fill="#172a2f">Gives plain-English specs</text>
+<text x="300" y="118.0" font-size="14.5" fill="#172a2f">Never writes or reads the code</text>
+<line x1="52" y1="134" x2="708" y2="134" stroke="#c9d6d3" stroke-width="1"/>
+<rect x="52" y="144" width="212" height="60" rx="30.0" fill="#00695C"/>
+<text x="158.0" y="171.0" font-size="15" font-weight="700" text-anchor="middle" fill="#E0F2F1">Level 3</text>
+<text x="158.0" y="190.0" font-size="14" text-anchor="middle" fill="#E0F2F1">Agentic coder</text>
+<text x="300" y="160.0" font-size="14.5" fill="#172a2f">Hands most or all of the code to the agent</text>
+<text x="300" y="179.0" font-size="14.5" fill="#172a2f">May review agent edits or PRs</text>
+<text x="300" y="198.0" font-size="14.5" fill="#172a2f">Is the bottleneck for verification</text>
+<line x1="52" y1="214" x2="708" y2="214" stroke="#c9d6d3" stroke-width="1"/>
+<rect x="52" y="224" width="212" height="60" rx="30.0" fill="#009688"/>
+<text x="158.0" y="251.0" font-size="15" font-weight="700" text-anchor="middle" fill="#E0F2F1">Level 2</text>
+<text x="158.0" y="270.0" font-size="14" text-anchor="middle" fill="#E0F2F1">Pair programmer</text>
+<text x="300" y="240.0" font-size="14.5" fill="#172a2f">Shares the writing with the AI</text>
+<text x="300" y="259.0" font-size="14.5" fill="#172a2f">Trades off control</text>
+<text x="300" y="278.0" font-size="14.5" fill="#172a2f">Reviews code as it's generated</text>
+<line x1="52" y1="294" x2="708" y2="294" stroke="#c9d6d3" stroke-width="1"/>
+<rect x="52" y="304" width="212" height="60" rx="30.0" fill="#4DB6AC"/>
+<text x="158.0" y="331.0" font-size="15" font-weight="700" text-anchor="middle" fill="#004D40">Level 1</text>
+<text x="158.0" y="350.0" font-size="14" text-anchor="middle" fill="#004D40">Boilerplate code-gen</text>
+<text x="300" y="320.0" font-size="14.5" fill="#172a2f">Writes the important code</text>
+<text x="300" y="339.0" font-size="14.5" fill="#172a2f">Prompts for boilerplate and specific functions</text>
+<text x="300" y="358.0" font-size="14.5" fill="#172a2f">Reviews and integrates the output immediately</text>
+<line x1="52" y1="374" x2="708" y2="374" stroke="#c9d6d3" stroke-width="1"/>
+<rect x="52" y="384" width="212" height="60" rx="30.0" fill="#B2DFDB"/>
+<text x="158.0" y="411.0" font-size="15" font-weight="700" text-anchor="middle" fill="#004D40">Level 0</text>
+<text x="158.0" y="430.0" font-size="14" text-anchor="middle" fill="#004D40">Spicy autocomplete</text>
+<text x="300" y="400.0" font-size="14.5" fill="#172a2f">Writes all the code</text>
+<text x="300" y="419.0" font-size="14.5" fill="#172a2f">Uses AI for snippets and answers</text>
+<text x="300" y="438.0" font-size="14.5" fill="#172a2f">Approves every character</text>
+<line x1="22" y1="448" x2="22" y2="60" stroke="#00695C" stroke-width="2" marker-end="url(#ah)"/>
+<text transform="translate(15,254.0) rotate(-90)" font-size="12.5" font-weight="700" letter-spacing="1.2" text-anchor="middle" fill="#00695C">LEVEL OF AUTOMATION</text>
+<line x1="738" y1="60" x2="738" y2="448" stroke="#00695C" stroke-width="2" marker-end="url(#ah)"/>
+<text transform="translate(754,254.0) rotate(-90)" font-size="12.5" font-weight="700" letter-spacing="1.2" text-anchor="middle" fill="#00695C">LEVEL OF ENGINEER INVOLVEMENT</text>
+</g></svg>
