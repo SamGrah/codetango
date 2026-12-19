@@ -61,6 +61,7 @@ click). Use the tokens for anything theme-aware; never hardcode theme colors.
 | `--on-field` | `#ffffff` | `#f4fbf9` | text on a painted field (home "Posts", quotes) |
 | `--quote-field` | `#0e7c70` | `#136a60` | blockquote background (AA with `--on-field`) |
 | `--code-bg` | `#f1f5f4` | `#102a30` | inline code and code-block panel |
+| `--callout-bg` | `#f3f7f6` | `#0f252b` | callout panel: a slight tint for emphasis |
 | `--rule` | `#dde5e3` | `#1b3a40` | hairlines, table borders |
 | `--wm-code` / `--wm-tango` | `#172a2f` / `#00756a` | `#c2e4dd` / `#5ed4c5` | wordmark |
 
@@ -168,6 +169,12 @@ reduced-motion disables it.
   and no reading-time bars or other meta widgets.
 - **Blockquote** = a solid `--quote-field` with `--on-field` text and an ochre left edge. On wide
   screens it extends `--quote-bleed` into the margins while its text stays on the column edges.
+- **Callout** = a centred pull quote of a line from a **cited source** (never the author's own
+  prose), in large type under a short textured ochre bar, with a muted `— Source, on topic`
+  attribution, on a slight `--callout-bg` panel (3px radius, flat). The quoted text must match the post's wording exactly, and the quote stays in
+  its paragraph too. Raw HTML in the markdown:
+  `<aside class="callout" aria-hidden="true"><p>“…”</p><cite>Source, on topic</cite></aside>`
+  (`aria-hidden` because screen readers already hear it in the paragraph). About one per section, at most.
 - **H2** = plain type, with no margin marker. The hanging ochre square was removed as awkward.
 - **Code blocks** = Shiki dual-theme (`github-light`/`github-dark`), switched by
   `[data-theme]`. The panel is overridden to `--code-bg` in both themes, with a teal left edge

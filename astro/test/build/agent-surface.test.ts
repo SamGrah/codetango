@@ -82,5 +82,14 @@ describe('agent-facing surface', () => {
         expect(body).not.toMatch(/(?:href|src)=(?:"|&quot;)\/[^/]/);
       }
     });
+
+    it('renders raw HTML in posts instead of escaping it, minus callouts and dark-theme copies', () => {
+      const all = encoded.join('\n');
+      // Escaped once for the feed, a leaked raw tag would read &amp;lt;img / &amp;lt;aside.
+      expect(all).not.toMatch(/&amp;lt;(?:img|aside)\b/);
+      expect(all).not.toMatch(/callout/);
+      expect(all).toContain('human-centered-factory-night-light.svg');
+      expect(all).not.toContain('human-centered-factory-night-dark.svg');
+    });
   });
 });
