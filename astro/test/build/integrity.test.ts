@@ -21,6 +21,18 @@ describe('build integrity', () => {
     expect(svgs.length, 'at least one chart SVG produced').toBeGreaterThan(0);
   });
 
+  it('ships the generated index-card illustration with its font embedded', () => {
+    const file = `${DIST}/images/human-centered-maintainability.svg`;
+    expect(existsSync(file)).toBe(true);
+    expect(readFileSync(file, 'utf8')).toContain('data:font/woff2;base64,');
+  });
+
+  it('ships the generated factory-at-night illustration in both theme variants', () => {
+    for (const theme of ['light', 'dark']) {
+      expect(existsSync(`${DIST}/images/human-centered-factory-night-${theme}.svg`), theme).toBe(true);
+    }
+  });
+
   it('renders the homepage', () => {
     expect(existsSync(`${DIST}/index.html`)).toBe(true);
   });

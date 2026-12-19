@@ -44,6 +44,7 @@ In dev, Sam selects text on a post (or About) to edit its markdown in place or l
 - `test/content/conventions.test.ts` parses the allowed tags and categories from the `## Tag Vocabulary` / `## Category Vocabulary` sections of `.opencode/skills/post-formatting/SKILL.md`. Add new values there first (with the user's approval). Do not rename those headings or move that file.
 - JS budget: `test/build/js-budget.test.ts` allows exactly one client bundle (`<ClientRouter />`) plus Pagefind. Any `client:*` directive or global script will fail it.
 - ClientRouter replaces `<body>` on navigation. Bind events by delegating from `document` or on `astro:page-load`. Keep the `astro:after-swap` theme re-apply hook.
+- A background dev server (`astro dev --background`) that has run for days can stop picking up file changes, so the page keeps serving old content. If edits don't appear, check `astro dev status` for a long uptime, then `astro dev stop` and start it again.
 - A post's filename is its URL slug (kebab-case). If you rename a post, add a redirect in `astro/vercel.json`.
 - Output stays fully static. Do not add an SSR adapter.
 

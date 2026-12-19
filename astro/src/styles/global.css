@@ -17,6 +17,7 @@
   --on-field: #ffffff;
   --quote-field: #0e7c70;
   --code-bg: #f1f5f4;
+  --callout-bg: #f3f7f6;
   --rule: #dde5e3;
   --wm-code: #172a2f;
   --wm-tango: #00756a;
@@ -46,6 +47,7 @@
   --on-field: #f4fbf9;
   --quote-field: #136a60;
   --code-bg: #102a30;
+  --callout-bg: #0f252b;
   --rule: #1b3a40;
   --wm-code: #c2e4dd;
   --wm-tango: #5ed4c5;
@@ -662,12 +664,60 @@ main {
 .prose blockquote strong { color: var(--on-field); }
 .prose blockquote a { color: var(--on-field); }
 
+/* Callout: a centred pull quote that repeats a line from a cited source in large
+   type, under a short ochre bar, with a muted attribution. aria-hidden in the
+   markdown, since the quote is already in the paragraph. No field behind it, so
+   it reads apart from blockquotes. */
+.prose .callout {
+  margin: 2.2em 0;
+  padding: 1.6rem clamp(1.1rem, 4vw, 2.25rem) 1.4rem;
+  border-radius: 3px;
+  background-color: var(--callout-bg);
+  text-align: center;
+}
+
+.prose .callout::before {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 0.55rem;
+  margin: 0 auto 0.9rem;
+  background-color: var(--ochre);
+}
+
+.prose .callout p {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.prose .callout cite {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.prose .callout cite::before { content: "— "; }
+
 .prose img {
   display: block;
   max-width: 100%;
   height: auto;
   margin-inline: auto;
 }
+
+/* Illustrations drawn per theme: the post includes both files, and only the one matching
+   the page theme shows (the hidden one is lazy, so it isn't fetched). */
+.prose img.illustration { width: min(100%, 30rem); }
+.prose img.theme-dark,
+[data-theme="dark"] .prose img.theme-light { display: none; }
+[data-theme="dark"] .prose img.theme-dark { display: block; }
+.prose p:has(> img.illustration) > em { text-align: center; }
 
 /* An emphasised line directly after a diagram in the same paragraph is its caption. */
 .prose p:has(> img) > em {
@@ -999,7 +1049,8 @@ pagefind-modal .pf-input:focus-visible {
 
 .field,
 .foot-strip i,
-.post-head .art i {
+.post-head .art i,
+.prose .callout::before {
   background-image: var(--tx-threads), var(--tx-grid);
   background-blend-mode: soft-light;
 }
@@ -1028,6 +1079,7 @@ pagefind-modal .pf-input:focus-visible {
   .field,
   .foot-strip i,
   .post-head .art i,
+  .prose .callout::before,
   .prose blockquote { background-image: none; }
   .prose blockquote { border-left-color: CanvasText; }
   .prose img[src^="/diagrams/"],
