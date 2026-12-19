@@ -64,18 +64,19 @@ const aboutActive = pathname.startsWith('/about');
         document.addEventListener('astro:after-swap', apply);
       })();
     </script>
-    <!-- Post heads have five compositions (global.css → head art). Pick one at random
-         before first paint, and again for each ClientRouter navigation by setting it
-         on the incoming document, whose <html> attributes the swap copies over. Never
-         repeats the previous pick. Without JS, posts fall back to composition 1. -->
+    <!-- Post heads pair a left design (1-4) with a right one (1-3) (global.css → head
+         art), as data-head-art="L-R". Pick a pair at random before first paint, and again
+         for each ClientRouter navigation by setting it on the incoming document, whose
+         <html> attributes the swap copies over. Never repeats the previous pair. Without
+         JS, posts fall back to 1-1. -->
     <script is:inline>
       (() => {
         const pick = (doc) => {
-          const prev = Number(document.documentElement.dataset.headArt) || 0;
+          const prev = document.documentElement.dataset.headArt;
           let n;
-          do n = 1 + Math.floor(Math.random() * 5);
+          do n = `${1 + Math.floor(Math.random() * 4)}-${1 + Math.floor(Math.random() * 3)}`;
           while (n === prev);
-          doc.documentElement.dataset.headArt = String(n);
+          doc.documentElement.dataset.headArt = n;
         };
         pick(document);
         document.addEventListener('astro:before-swap', (e) => pick(e.newDocument));

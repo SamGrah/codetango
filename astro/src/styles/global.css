@@ -448,8 +448,8 @@ main {
 
 /* ---------- head art ----------
    Each head has a box in each margin holding up to three shapes (HeadArt.astro);
-   a composition places and colours them. Posts get one of five, picked at random
-   per load (data-head-art on <html>, set in Base.astro); no JS = composition 1.
+   designs place and colour them. Posts pair a random left design (1-4) with a random
+   right one (1-3): data-head-art="L-R" on <html>, set in Base.astro; no JS = 1-1.
    About has its own. Sizes use cqi (the box's width) so shapes keep proportion. */
 
 .post-head .art {
@@ -480,41 +480,48 @@ main {
   right: 0;
 }
 
-/* 1 · Column: an ink block fills the margin, an ochre disc opposite. */
-:is(:root:not([data-head-art]), [data-head-art="1"]) .post-head--post {
+/* Left designs ("L-" in data-head-art). */
+/* L1 · Column: an ink block fills the margin. */
+:is(:root:not([data-head-art]), [data-head-art^="1-"]) .post-head--post {
   .l1 { display: block; inset: 0; background-color: var(--field-two); }
-  .r1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--ochre); }
 }
 
-/* 2 · Stack: three bars step up and in, like a bar chart; an ink rule. */
-[data-head-art="2"] .post-head--post {
+/* L2 · Stack: three bars step up and in, like a bar chart; an ink rule. */
+[data-head-art^="2-"] .post-head--post {
   .l1 { display: block; bottom: 0; width: 100cqi; height: 38%; background-color: var(--field-teal); }
   .l2 { display: block; bottom: calc(38% + 0.5rem); width: 66cqi; height: 20%; background-color: var(--field-two); }
   .l3 { display: block; bottom: calc(58% + 1rem); width: 33cqi; height: 12%; background-color: var(--ochre); }
   .rule-slab { background-color: var(--field-two); }
 }
 
-/* 3 · Eclipse: a thin ink post with a teal block at its foot; an ochre disc passes over a teal one. */
-[data-head-art="3"] .post-head--post {
-  .l1 { display: block; top: 0; bottom: 0; width: 0.75rem; background-color: var(--field-two); }
-  .l2 { display: block; bottom: 0; right: 1.25rem; width: min(3rem, 100cqi - 1.25rem); aspect-ratio: 1; background-color: var(--field-teal); }
+/* L3 · Arc: an ochre quarter-disc over an ink pier. */
+[data-head-art^="3-"] .post-head--post {
+  .l1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-bottom-left-radius: 100%; background-color: var(--ochre); }
+  .l2 { display: block; top: calc(100cqi + 0.5rem); bottom: 0; width: 38cqi; background-color: var(--field-two); }
+}
+
+/* L4 · Split: ink over teal with a seam; an ink rule. */
+[data-head-art^="4-"] .post-head--post {
+  .l1 { display: block; top: 0; width: 100cqi; height: calc(60% - 0.25rem); background-color: var(--field-two); }
+  .l2 { display: block; bottom: 0; width: 100cqi; height: calc(40% - 0.25rem); background-color: var(--field-teal); }
+  .rule-slab { background-color: var(--field-two); }
+}
+
+/* Right designs ("-R" in data-head-art). */
+/* R1 · Disc: an ochre disc. */
+:is(:root:not([data-head-art]), [data-head-art$="-1"]) .post-head--post {
+  .r1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--ochre); }
+}
+
+/* R2 · Eclipse: an ochre disc passes over a teal one. */
+[data-head-art$="-2"] .post-head--post {
   .r1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--field-teal); }
   .r2 { display: block; top: 48cqi; right: 32cqi; width: 68cqi; aspect-ratio: 1; border-radius: 50%; background-color: var(--ochre); }
 }
 
-/* 4 · Arc: an ochre quarter-disc over an ink pier; a small teal square opposite. */
-[data-head-art="4"] .post-head--post {
-  .l1 { display: block; top: 0; width: 100cqi; aspect-ratio: 1; border-bottom-left-radius: 100%; background-color: var(--ochre); }
-  .l2 { display: block; top: calc(100cqi + 0.5rem); bottom: 0; width: 38cqi; background-color: var(--field-two); }
-  .r1 { display: block; top: 0; width: 45cqi; aspect-ratio: 1; background-color: var(--field-teal); }
-}
-
-/* 5 · Split: ink over teal with a seam; an ochre half-disc opposite; an ink rule. */
-[data-head-art="5"] .post-head--post {
-  .l1 { display: block; top: 0; width: 100cqi; height: calc(60% - 0.25rem); background-color: var(--field-two); }
-  .l2 { display: block; bottom: 0; width: 100cqi; height: calc(40% - 0.25rem); background-color: var(--field-teal); }
+/* R3 · Half-disc: an ochre half-disc. */
+[data-head-art$="-3"] .post-head--post {
   .r1 { display: block; top: 0; width: 50cqi; aspect-ratio: 1 / 2; border-radius: 100cqi 0 0 100cqi; background-color: var(--ochre); }
-  .rule-slab { background-color: var(--field-two); }
 }
 
 /* About · Portrait: an ochre head over ink shoulders; a teal post opposite. */
