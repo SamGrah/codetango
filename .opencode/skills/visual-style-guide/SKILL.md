@@ -127,18 +127,18 @@ textures") and in `Base.astro`.
   shape box in each margin (`HeadArt.astro`: `.art-l` has `l1`–`l3`, `.art-r` has `r1`–`r2`) and
   a rule slab that closes the head. A composition places and colours the slots, sized in `cqi`
   (the box's width). The right box is hidden below 62rem.
-  - **Posts: five compositions, picked at random on every load.** An inline head script sets
-    `data-head-art="1"`–`"5"` on `<html>` before first paint, and sets it on the incoming document
-    on `astro:before-swap` for ClientRouter navigations. It never repeats the previous pick.
-    Without JS, posts fall back to 1.
-    1 Column (ink block, ochre disc) · 2 Stack (teal/ink/ochre bars stepping up, ink rule) ·
-    3 Eclipse (thin ink post with a teal block at its foot, ochre disc over teal disc) ·
-    4 Arc (ochre quarter-disc over an ink pier, small teal square) ·
-    5 Split (ink over teal, ochre half-disc, ink rule).
+  - **Posts: a random left design paired with a random right design on every load.** An
+    inline head script sets `data-head-art="L-R"` (left 1–4, right 1–3, so 12 pairs) on
+    `<html>` before first paint, and sets it on the incoming document on `astro:before-swap`
+    for ClientRouter navigations. It never repeats the previous pair. Without JS, posts fall
+    back to `1-1`. Neither margin is ever empty.
+    Left: L1 Column (ink block) · L2 Stack (teal/ink/ochre bars stepping up, ink rule) ·
+    L3 Arc (ochre quarter-disc over an ink pier) · L4 Split (ink over teal, ink rule).
+    Right: R1 Disc (ochre disc) · R2 Eclipse (ochre disc over teal disc) · R3 Half-disc (ochre).
   - **About: Portrait**, fixed: an ochre disc "head" over ink "shoulders" with a teal post
     opposite. It uses `.post-head--about` and ignores `data-head-art`.
-  - A new composition uses only the three field colours and the existing slots, keeps clear
-    of the text column, and needs a matching `data-head-art` range in the Base.astro script.
+  - A new left or right design uses only the three field colours and its side's slots, keeps
+    clear of the text column, and needs the matching count bumped in the Base.astro script.
 - **Footer:** an accent strip (teal rectangle, ink circle, ochre circle), then the copyright
   line and the icon links.
 
