@@ -33,6 +33,16 @@ describe('build integrity', () => {
     }
   });
 
+  it('gives every page an absolute PNG social preview image that ships', () => {
+    expect(existsSync(`${DIST}/og-image.png`)).toBe(true);
+    const pages = [`${DIST}/index.html`, ...publishedPosts().map((p) => `${DIST}/blog/${p.id}/index.html`)];
+    for (const page of pages) {
+      const html = readFileSync(page, 'utf8');
+      expect(html, page).toMatch(/<meta property="og:image" content="https:\/\/[^"]+\/og-image\.png"/);
+      expect(html, page).toContain('name="twitter:card" content="summary_large_image"');
+    }
+  });
+
   it('renders the homepage', () => {
     expect(existsSync(`${DIST}/index.html`)).toBe(true);
   });
